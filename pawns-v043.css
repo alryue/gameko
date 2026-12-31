@@ -1,0 +1,25 @@
+/* v0.4.3 Zodiac character pawns. The image stays separate from team color and number labels. */
+.zodiac-avatar{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 2px #0005)}
+.zodiac-lobby-avatar{border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#ffe7c230,#ac816719)}
+.zodiac-lobby-avatar .zodiac-avatar{width:100%;height:100%;object-fit:contain}
+.team-slot h4{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.team-animal{width:32px;height:32px;flex:0 0 32px}
+.score-card .top .name{display:inline-flex;align-items:center;gap:6px}
+.score-animal{width:28px;height:28px;flex:0 0 28px}
+.piece-v42{min-height:94px!important;gap:12px!important;padding:12px 9px!important}
+.pawn-image.zodiac-pawn{width:66px;height:65px;flex:0 0 66px;align-items:end;overflow:visible;filter:none}
+.zodiac-pawn .zodiac-avatar{width:66px;height:63px;object-fit:contain;position:relative;z-index:1}
+.zodiac-pawn:before{content:'';position:absolute;left:13px;right:13px;bottom:0;height:13px;border-radius:50%;background:var(--pawn-color);opacity:.44;filter:blur(6px)}
+.zodiac-number{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;justify-content:center;padding:1px 7px;min-width:23px;width:max-content;max-width:94%;height:19px;border:2px solid #ffedc5;border-radius:7px;color:#fffefa;background:var(--pawn-color,#845d3a);font-size:12px;font-weight:950;line-height:1;box-shadow:0 2px 6px #0008;text-shadow:0 1px 2px #0008;white-space:nowrap;font-variant-numeric:tabular-nums}
+.piece-v42.selected .zodiac-number{border-color:#fff0ad;box-shadow:0 0 0 2px #d6ae6b88,0 0 10px #ffe191}
+.piece-v42.selected .zodiac-avatar{filter:drop-shadow(0 0 9px #ffd886)}
+.piece-v42.done .zodiac-avatar{filter:drop-shadow(0 0 5px #a9ebb5)}
+.piece-v42.dead .zodiac-avatar{filter:grayscale(.85) opacity(.5)}
+.zodiac-board-pawn{isolation:isolate}
+.zodiac-board-pawn .zodiac-board-medallion{filter:drop-shadow(0 2px 3px #443127aa);opacity:.91}
+.zodiac-board-pawn .zodiac-board-label-text{font:900 11px system-ui,'Malgun Gothic',sans-serif;fill:#fffefd;stroke:#30231b55;stroke-width:.8px;paint-order:stroke;text-anchor:middle;dominant-baseline:central;letter-spacing:.3px}
+.zodiac-board-pawn.pawn-available:hover{filter:drop-shadow(0 0 7px #f8d18b)}
+.zodiac-board-pawn.pawn-selected{filter:drop-shadow(0 0 8px #ffd884)}
+.zodiac-board-pawn .pawn-selected-ring{pointer-events:none}
+@media(max-width:600px){.piece-v42{min-height:79px!important;padding:9px!important}.pawn-image.zodiac-pawn{width:49px;height:51px;flex-basis:49px}.zodiac-pawn .zodiac-avatar{width:49px;height:50px}.zodiac-number{top:-7px;font-size:10px;min-width:20px;height:17px;padding:1px 6px}.piece-v42 .pawn-desc>b{font-size:12px}.score-animal{width:22px;height:22px;flex-basis:22px}}
+@media(prefers-reduced-motion:reduce){.zodiac-board-pawn,.zodiac-board-pawn *{animation:none!important}}

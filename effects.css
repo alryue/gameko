@@ -1,0 +1,59 @@
+/* v0.4.1 effects — deliberate, legible, GPU-friendly; all gameplay is handled by server */
+.fx-settings{margin:8px 0 12px;display:flex;gap:11px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.fx-settings>span{font-size:10px;color:#b7a58e;line-height:1.5}.fx-setting{font:inherit;font-size:11px;font-weight:750;background:#1e1a22;border:1px solid #b78c5b8a;color:#f1dab8;border-radius:8px;padding:7px 10px;cursor:pointer}
+.fx-setting:hover,.fx-setting:focus-visible{border-color:#f3d19f;background:#403329}
+.throw-arena{position:fixed;z-index:92;inset:0;display:grid;place-items:center;padding:20px;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#100c12ab,#07080b60 52%,transparent 86%);animation:throwEnter .18s ease both}
+.throw-arena.hidden,.augment-fx.hidden{display:none!important}
+.throw-arena-inner{width:min(470px,94vw);border:1px solid #be9466ac;border-radius:17px;padding:19px 24px 25px;text-align:center;background:linear-gradient(160deg,#28202fe8,#15151ce9);box-shadow:0 24px 80px #000b,inset 0 1px 0 #ffe5b733;backdrop-filter:blur(8px)}
+.throw-kicker{color:#ecc99b;font:700 12px 'Malgun Gothic',sans-serif;letter-spacing:.18em;margin:3px 0 7px;text-transform:uppercase}
+.throw-table{height:184px;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(ellipse,#81533180,#322124b8 57%,#150f18 100%);border:1px solid #bc966a60;box-shadow:inset 0 -18px 36px #0503078a,inset 0 10px 28px #f2c58618}
+.throw-table:before{content:'';position:absolute;inset:12px;border:1px solid #ba865450;border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 26px #e9ba7c22}
+.throw-table:after{content:'';position:absolute;width:100px;height:100px;left:50%;top:41%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffd28d26,transparent 72%)}
+.throw-wood{position:absolute;inset:0;perspective:620px;transform-style:preserve-3d}
+.flying-yut{position:absolute;z-index:2;left:50%;top:50%;height:93px;width:21px;border-radius:10px 10px 8px 8px;border:1px solid #653b21;background:linear-gradient(90deg,#956237,#e0a96d 33%,#e3b581 58%,#7c472a 100%);box-shadow:inset -3px 0 3px #512b15a0,inset 3px 0 3px #f9dfb174,6px 9px 10px #0008;transform:translate(-50%,-50%) rotate(var(--angle));transform-origin:center;backface-visibility:visible}
+.flying-yut i{position:absolute;top:15%;left:3px;right:3px;bottom:15%;border-radius:6px;border:1px solid #99603744}
+.flying-yut.back i:after{content:'✿';position:absolute;top:28px;left:0;right:0;font-size:12px;line-height:12px;color:#7c4325;text-align:center;filter:drop-shadow(0 1px #ffe0a94d)}
+.flying-yut:nth-child(1){--angle:-28deg;--dx:-92px;--dy:-21px;--twist:520deg;--lag:0s}
+.flying-yut:nth-child(2){--angle:15deg;--dx:-28px;--dy:7px;--twist:840deg;--lag:.04s}
+.flying-yut:nth-child(3){--angle:-12deg;--dx:36px;--dy:-8px;--twist:660deg;--lag:.1s}
+.flying-yut:nth-child(4){--angle:24deg;--dx:94px;--dy:12px;--twist:980deg;--lag:.08s}
+.throw-arena:not(.throw-rolling) .flying-yut{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--angle)) rotateX(0deg)}
+.throw-rolling .flying-yut{animation:yutTumble 950ms cubic-bezier(.2,.8,.28,1) var(--lag) both}
+.throw-landed .flying-yut{animation:yutSettle .4s ease-out both}
+.throw-result-label{font-family:'Noto Serif CJK KR','Malgun Gothic',serif;color:#f2dbb3;font-size:25px;font-weight:900;margin-top:15px;letter-spacing:-.03em}
+.throw-landed .throw-result-label{color:#ffe7ad;text-shadow:0 0 22px #ffcf7999;animation:resultPop .35s both}
+.throw-subline{color:#c2a98d;font-size:12px;margin-top:7px}
+@keyframes yutTumble{0%{transform:translate(-50%,-50%) translate3d(0,-120px,0) rotateZ(-80deg) rotateX(0deg) scale(.65);opacity:.1}32%{opacity:1;transform:translate(-50%,-50%) translate3d(calc(var(--dx) * .7),-75px,85px) rotateZ(280deg) rotateX(310deg) scale(1.06)}64%{transform:translate(-50%,-50%) translate3d(var(--dx),calc(var(--dy) - 20px),15px) rotateZ(var(--twist)) rotateX(530deg)}78%{transform:translate(-50%,-50%) translate3d(var(--dx),calc(var(--dy) + 10px),0) rotateZ(var(--angle)) rotateX(650deg)}100%{transform:translate(-50%,-50%) translate3d(var(--dx),var(--dy),0) rotateZ(var(--angle)) rotateX(720deg)}}
+@keyframes yutSettle{from{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 8px)) rotate(calc(var(--angle) - 9deg))}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--angle))}}
+@keyframes resultPop{from{opacity:.1;transform:translateY(12px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes throwEnter{from{opacity:0}to{opacity:1}}
+.augment-fx{position:fixed;z-index:91;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 28px));pointer-events:none;--accent:#aab7ce}
+.augment-fx[data-tier=gold]{--accent:#f2c66f}.augment-fx[data-tier=prismatic]{--accent:#be86f5}.augment-fx[data-tier=secret]{--accent:#f17278}
+.augment-fx-frame{position:relative;padding:15px 18px;background:linear-gradient(120deg,#231c28ef,#111724f5);border:1px solid var(--accent);border-top:3px solid var(--accent);border-radius:12px;box-shadow:0 19px 65px #000b,0 0 24px color-mix(in srgb,var(--accent),transparent 72%);backdrop-filter:blur(10px)}
+.augment-fx-kicker{display:block;font-size:10px;font-weight:850;color:var(--accent);letter-spacing:.18em;margin-bottom:10px}
+.augment-fx-center{display:flex;align-items:center;gap:13px}.augment-fx-center>span{height:62px;width:62px;flex:none;display:grid;place-items:center;background:#111621;border:1px solid var(--accent);border-radius:9px;overflow:hidden}.augment-fx-center img{width:100%;height:100%;object-fit:cover}.augment-fx-center strong{font-size:19px;font-weight:900;color:#fff0d9;display:block;line-height:1.35}.augment-fx-center small{display:block;margin-top:6px;color:#bfb0a8;font-size:12px}
+.augment-fx.fx-in{animation:augmentRise .35s cubic-bezier(.2,1,.3,1) both}
+@keyframes augmentRise{from{opacity:0;transform:translate(-50%,-24px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+/* Helps large multiplayer lobbies read the round without searching the whole HUD. */
+.status-bar{flex-wrap:wrap;row-gap:8px}
+#phaseText{font-weight:800}
+.score-card.acting{outline:2px solid var(--team-color);outline-offset:-2px;box-shadow:0 0 15px color-mix(in srgb,var(--team-color),transparent 72%)}
+@media(max-width:560px){.throw-arena-inner{padding:13px 14px 18px}.throw-table{height:160px}.flying-yut{height:78px}.throw-result-label{font-size:23px}.fx-settings{justify-content:center}.augment-fx-center>span{width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){.flying-yut,.throw-rolling .flying-yut,.throw-landed .flying-yut,.augment-fx.fx-in,.throw-landed .throw-result-label{animation:none!important;transition:none!important}}
+
+/* v0.4.2: short board-local toss, no full-screen modal. */
+.board-surface{position:relative;isolation:isolate}
+.board-surface>.throw-arena{position:absolute;inset:0;z-index:15;display:flex;justify-content:center;align-items:center;padding:10px;background:radial-gradient(circle,#1b101a87 0%,#17101952 56%,transparent 85%);pointer-events:none}
+.board-surface .throw-arena-inner{width:min(354px,88%);border-radius:14px;padding:12px 14px 14px;background:linear-gradient(160deg,#332326e9,#201823ef);box-shadow:0 16px 42px #120b12a6}
+.board-surface .throw-table{height:155px;background:radial-gradient(ellipse at 50% 50%,#96633c99,#4f3025c9 62%,#20131abb)}
+.board-surface .throw-result-label{font-size:23px;margin-top:7px}
+.board-surface .throw-subline{font-size:11px}
+.board-surface .flying-yut{height:88px;width:23px}
+.throw-nak .throw-arena-inner{border-color:#ec7165;box-shadow:0 0 25px #dc4d4755,0 16px 40px #0008}
+.throw-nak .throw-result-label{color:#ffb09e}
+.throw-nak.throw-landed .flying-yut:nth-child(1){transform:translate(calc(-50% - 119px),calc(-50% - 36px)) rotate(-80deg)!important}
+.throw-nak.throw-landed .flying-yut:nth-child(2){transform:translate(calc(-50% + 110px),calc(-50% - 32px)) rotate(80deg)!important}
+.throw-nak.throw-landed .flying-yut:nth-child(3){transform:translate(calc(-50% - 92px),calc(-50% + 22px)) rotate(-114deg)!important}
+.throw-nak.throw-landed .flying-yut:nth-child(4){transform:translate(calc(-50% + 99px),calc(-50% + 24px)) rotate(110deg)!important}
+@keyframes yutTumble{0%{transform:translate(-50%,-50%) translate3d(0,-150px,0) rotateZ(-45deg) rotateY(0deg) scale(.75);opacity:.15}31%{opacity:1;transform:translate(-50%,-50%) translate3d(calc(var(--dx) * .6),-90px,75px) rotateZ(210deg) rotateX(140deg) scale(1)}63%{transform:translate(-50%,-50%) translate3d(var(--dx),calc(var(--dy) + 7px),0) rotateZ(500deg) rotateX(600deg) scale(.92)}75%{transform:translate(-50%,-50%) translate3d(var(--dx),calc(var(--dy) - 30px),30px) rotateZ(630deg) rotateX(690deg)}88%{transform:translate(-50%,-50%) translate3d(var(--dx),calc(var(--dy) + 3px),0) rotateZ(690deg) rotateX(710deg)}100%{transform:translate(-50%,-50%) translate3d(var(--dx),var(--dy),0) rotateZ(var(--angle)) rotateX(720deg) scale(1)}}
+@media(max-width:600px){.board-surface .throw-arena-inner{width:86%;padding:8px 9px}.board-surface .throw-table{height:125px}.board-surface .flying-yut{height:71px;width:18px}.board-surface .throw-result-label{font-size:20px}}
